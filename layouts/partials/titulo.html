@@ -1,1 +1,1 @@
-{{- return (.Title | replaceRE "^\\s*★\\s*" "") -}}
+{{- return (.Title | replaceRE "^\\s*★\\s*" "" | replaceRE "\\*" "") -}}

@@ -2,16 +2,22 @@
 {{ $intro := dict
   "ensayo" "Textos personales sobre la memoria, el cine, la música y lo que una pregunta de infancia puede revelar."
   "analisis" "Políticas públicas, economía y salud, con datos sobre la mesa y desde la experiencia dentro del Estado."
-  "poesia" "Poemas escritos a lo largo de más de veinte años." }}
+  "poesia" "Poemas escritos a lo largo de más de veinte años."
+  "microposts" "Notas breves, enlaces y apuntes sueltos." }}
 {{ $slug := .Data.Term | default "" | urlize }}
-{{ $nombres := dict "ensayo" "Ensayos" "analisis" "Análisis" "poesia" "Poesía" }}
+{{ $nombres := dict "ensayo" "Ensayos" "analisis" "Análisis" "poesia" "Poesía" "microposts" "Cortos" }}
 <header class="lista-cabecera">
   <h1>{{ index $nombres $slug | default .Title }}</h1>
   {{ with index $intro $slug }}<p>{{ . }}</p>{{ end }}
 </header>
 <ul class="lista">
   {{ range .Pages.ByDate.Reverse }}
-    {{ if .Title }}{{ partial "item.html" . }}{{ end }}
+    {{ if .Title }}{{ partial "item.html" . }}{{ else }}
+    <li class="item item-corto">
+      <div class="meta"><a href="{{ .RelPermalink }}">{{ partial "fecha.html" .Date }}</a></div>
+      <div class="cuerpo">{{ .Content }}</div>
+    </li>
+    {{ end }}
   {{ end }}
 </ul>
 {{ end }}

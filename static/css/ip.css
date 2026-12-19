@@ -173,3 +173,8 @@ img { max-width: 100%; height: auto; }
 .genero-poesia .verso.num-seccion { justify-content: flex-start; padding-left: 0; text-indent: 0; margin: 1.4em 0 .6em; }
 .genero-poesia .verso.num-seccion::before { display: none; }
 .genero-poesia blockquote p > .verso.num-seccion:first-child { margin-top: 0; }
+
+/* Cortos (posts sin título) */
+.item-corto .cuerpo > * { margin-bottom: 12px; }
+.item-corto .cuerpo > *:last-child { margin-bottom: 0; }
+.item-corto .cuerpo { font-size: 18px; }
