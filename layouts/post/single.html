@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{ $esPost := partial "es-post.html" . }}
+{{ $g := partial "genero.html" . }}
+{{ $t := partial "titulo.html" . }}
+<article class="h-entry texto{{ with $g.slug }} genero-{{ . }}{{ end }}">
+  <header class="texto-cabecera">
+    {{ if $esPost }}
+    <div class="meta">{{ with $g.nombre }}<a class="genero" href="/categories/{{ $g.slug }}/">{{ . }}</a>{{ end }}<a class="u-url" href="{{ .Permalink }}">{{ partial "fecha.html" .Date }}</a></div>
+    {{ end }}
+    {{ with $t }}<h1 class="p-name">{{ . }}</h1>{{ end }}
+  </header>
+  <div class="e-content cuerpo">
+    {{ .Content | replaceRE "(src|href|srcset)=\"uploads/" "$1=\"/uploads/" | safeHTML }}
+  </div>
+</article>
+{{ if $esPost }}
+<section class="despues" aria-label="Después de leer">
+  <div class="autor">
+    <img src="{{ .Site.Author.avatar }}" alt="" width="64" height="64">
+    <p><strong>Javier Loza</strong> es médico y epidemiólogo. Ha trabajado en salud pública, políticas sociales y desarrollo económico, desde la primera línea hasta un viceministerio. <a href="/about/">Más sobre mí</a></p>
+  </div>
+  {{ partial "suscripcion.html" (dict "context" . "grande" false) }}
+  {{ $actual := .Permalink }}
+  {{ $rel := slice }}
+  {{ range partial "posts.html" . }}
+    {{ if and (ne .Permalink $actual) (eq (partial "genero.html" .).slug $g.slug) }}{{ $rel = $rel | append . }}{{ end }}
+  {{ end }}
+  {{ with first 3 $rel }}
+  <div class="relacionados">
+    <h2 class="rotulo">Sigue leyendo</h2>
+    {{ range . }}
+    <a href="{{ .RelPermalink }}"><span>{{ partial "titulo.html" . }}</span><span class="genero">{{ (partial "genero.html" .).nombre }}</span></a>
+    {{ end }}
+  </div>
+  {{ end }}
+</section>
+{{ end }}
+{{ end }}
