@@ -15,7 +15,7 @@
     {{ if .Title }}{{ partial "item.html" . }}{{ else }}
     <li class="item item-corto">
       <div class="meta"><a href="{{ .RelPermalink }}">{{ partial "fecha.html" .Date }}</a></div>
-      <div class="cuerpo">{{ .Content }}</div>
+      <div class="cuerpo">{{ .Content | replaceRE "(src|href|srcset)=\"uploads/" "$1=\"/uploads/" | safeHTML }}</div>
     </li>
     {{ end }}
   {{ end }}

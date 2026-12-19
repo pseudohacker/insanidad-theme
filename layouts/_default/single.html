@@ -10,7 +10,7 @@
     {{ with $t }}<h1 class="p-name">{{ . }}</h1>{{ end }}
   </header>
   <div class="e-content cuerpo">
-    {{ .Content }}
+    {{ .Content | replaceRE "(src|href|srcset)=\"uploads/" "$1=\"/uploads/" | safeHTML }}
   </div>
 </article>
 {{ if $esPost }}
