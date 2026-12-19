@@ -1,0 +1,28 @@
+{{ define "main" }}
+{{ $posts := partial "posts.html" . }}
+{{ $dest := slice }}
+{{ range $posts }}
+  {{ if or (hasPrefix (trim .Title " ") "★") (in (.Params.categories | default slice) "destacado") }}{{ $dest = $dest | append . }}{{ end }}
+{{ end }}
+{{ with first 3 $dest }}
+<section class="portada-bloque" aria-labelledby="para-empezar">
+  <h2 class="rotulo" id="para-empezar">Para empezar</h2>
+  <div class="destacados">
+    {{ range . }}{{ $g := partial "genero.html" . }}
+    <a class="destacado" href="{{ .RelPermalink }}">
+      {{ with $g.nombre }}<span class="genero">{{ . }}</span>{{ end }}
+      <span class="destacado-titulo">{{ partial "titulo.html" . }}</span>
+    </a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+<section class="portada-bloque" aria-labelledby="lo-ultimo">
+  <h2 class="rotulo" id="lo-ultimo">Lo último</h2>
+  <ul class="lista">
+    {{ range first 10 $posts }}{{ partial "item.html" . }}{{ end }}
+  </ul>
+  <p class="mas"><a href="/archive/">Todo el archivo →</a></p>
+</section>
+{{ partial "suscripcion.html" (dict "context" . "grande" true) }}
+{{ end }}

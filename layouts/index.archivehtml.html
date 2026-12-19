@@ -1,0 +1,17 @@
+{{ define "main" }}
+<header class="lista-cabecera">
+  <h1>Archivo</h1>
+  <p>Todos los textos, del más reciente al más antiguo. También por género: <a href="/categories/ensayo/">ensayos</a>, <a href="/categories/analisis/">análisis</a> y <a href="/categories/poesia/">poesía</a>.</p>
+</header>
+{{ $meses := slice "Enero" "Febrero" "Marzo" "Abril" "Mayo" "Junio" "Julio" "Agosto" "Setiembre" "Octubre" "Noviembre" "Diciembre" }}
+{{ range (partial "posts.html" .).GroupByDate "2006" }}
+<section class="archivo-anio">
+  <h2 class="rotulo">{{ .Key }}</h2>
+  <ul class="archivo">
+    {{ range .Pages }}{{ $g := partial "genero.html" . }}
+    <li><span class="archivo-fecha">{{ .Date.Day }} {{ index (slice "ene" "feb" "mar" "abr" "may" "jun" "jul" "ago" "set" "oct" "nov" "dic") (sub (int .Date.Month) 1) }}</span><a href="{{ .RelPermalink }}">{{ partial "titulo.html" . }}</a>{{ with $g.nombre }}<span class="genero">{{ . }}</span>{{ end }}</li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+{{ end }}

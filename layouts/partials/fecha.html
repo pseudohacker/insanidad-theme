@@ -1,0 +1,4 @@
+{{- $meses := slice "ene" "feb" "mar" "abr" "may" "jun" "jul" "ago" "set" "oct" "nov" "dic" -}}
+{{- $d := . -}}
+<time datetime="{{ $d.Format "2006-01-02" }}">{{ $d.Day }} {{ index $meses (sub (int $d.Month) 1) }} {{ $d.Year }}</time>
+{{- /**/ -}}

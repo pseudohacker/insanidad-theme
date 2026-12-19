@@ -1,0 +1,4 @@
+{{- /* Posts largos (con título), del más reciente al más antiguo */ -}}
+{{- $todos := where .Site.RegularPages "Type" "post" -}}
+{{- if not $todos }}{{ $todos = where .Site.RegularPages "Section" "post" }}{{ end -}}
+{{- return (where $todos "Title" "!=" "").ByDate.Reverse -}}

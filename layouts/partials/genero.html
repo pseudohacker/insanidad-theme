@@ -1,0 +1,9 @@
+{{- $nombres := dict "ensayo" "Ensayo" "analisis" "Análisis" "poesia" "Poesía" -}}
+{{- $g := dict -}}
+{{- $cats := apply (.Params.categories | default slice) "urlize" "." -}}
+{{- range $slug := slice "poesia" "analisis" "ensayo" -}}
+  {{- if and (not $g.slug) (in $cats $slug) -}}
+    {{- $g = dict "slug" $slug "nombre" (index $nombres $slug) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $g -}}

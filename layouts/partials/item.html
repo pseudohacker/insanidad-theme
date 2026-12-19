@@ -1,0 +1,9 @@
+{{- $g := partial "genero.html" . -}}
+{{- $t := partial "titulo.html" . -}}
+<li class="item">
+  <div class="meta">{{ with $g.nombre }}<span class="genero">{{ . }}</span>{{ end }}{{ partial "fecha.html" .Date }}</div>
+  <a class="item-titulo" href="{{ .RelPermalink }}">{{ $t }}</a>
+  {{ if ne $g.slug "poesia" }}
+    {{ with .Summary | plainify | htmlUnescape | replaceRE "^\\s*\\d+\\s+" "" }}<p class="item-resumen">{{ . | truncate 170 }}</p>{{ end }}
+  {{ end }}
+</li>

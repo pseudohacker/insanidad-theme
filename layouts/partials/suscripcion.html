@@ -1,0 +1,14 @@
+{{- /* Para activar el boletín por correo (plan Premium de Micro.blog), agregar aquí el formulario de suscripción. */ -}}
+<section class="suscripcion{{ if not .grande }} suscripcion-corta{{ end }}" aria-label="Seguir el blog">
+  {{ if .grande }}
+  <h2>Sin algoritmos de por medio</h2>
+  <p>Sigue los textos nuevos directamente, sin que una red decida qué ves.</p>
+  {{ else }}
+  <p>Sigue los textos nuevos sin algoritmos de por medio.</p>
+  {{ end }}
+  <p class="suscripcion-enlaces">
+    <a class="boton" href="/feed.xml">RSS</a>
+    <a href="https://bsky.app/profile/insanidadpublica.com">Bluesky</a>
+    <a href="https://micro.blog/insanidadpublica">Micro.blog</a>
+  </p>
+</section>

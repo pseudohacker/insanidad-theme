@@ -1,0 +1,20 @@
+<header class="cabecera">
+  <div class="cabecera-fila">
+    <a class="logo" href="/" aria-label="Insanidad Pública, inicio">
+      <picture>
+        <source srcset="/images/logo-claro.png" media="(prefers-color-scheme: dark)">
+        <img src="/images/logo.png" alt="Insanidad Pública" width="900" height="357">
+      </picture>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="/categories/ensayo/">Ensayos</a>
+      <a href="/categories/analisis/">Análisis</a>
+      <a href="/categories/poesia/">Poesía</a>
+      <a href="/archive/">Archivo</a>
+      <a href="/about/">Sobre mí</a>
+    </nav>
+  </div>
+  {{ if and .IsHome (not (in .RelPermalink "archive")) }}
+  <p class="lema">Políticas públicas vistas desde dentro del Estado, y ensayos sobre todo lo demás. Por Javier Loza, médico y epidemiólogo.</p>
+  {{ end }}
+</header>

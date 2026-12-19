@@ -1,0 +1,21 @@
+{{- $sitio := .Site.Title -}}
+{{- $titulo := partial "titulo.html" . -}}
+{{- $desc := "Políticas públicas vistas desde dentro del Estado, y ensayos sobre todo lo demás. Por Javier Loza, médico y epidemiólogo." -}}
+{{- if and .IsPage .Summary -}}
+  {{- $desc = .Summary | plainify | replaceRE "^\\s*\\d+\\s+" "" | htmlUnescape | truncate 160 -}}
+{{- end -}}
+{{- $img := .Site.Author.avatar -}}
+{{- with .Params.images }}{{ $img = index . 0 }}{{ end -}}
+<title>{{ if .IsHome }}{{ $sitio }}{{ else if $titulo }}{{ $titulo }} · {{ $sitio }}{{ else }}{{ $sitio }}{{ end }}</title>
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ $sitio }}">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="{{ if $titulo }}{{ $titulo }}{{ else }}{{ $sitio }}{{ end }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{ with $img }}<meta property="og:image" content="{{ . }}">{{ end }}
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#01063F" media="(prefers-color-scheme: dark)">
